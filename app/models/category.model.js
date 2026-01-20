@@ -16,7 +16,7 @@ Category.create = (newCategory, callback) => {
   sql.query(
     "INSERT INTO category SET ?",
     newCategory,
-    callback
+    callback 
   );
 };
 

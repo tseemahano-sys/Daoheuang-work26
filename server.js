@@ -1,7 +1,9 @@
 const express = require("express");
 const app = express();
+const cors = require("cors");
 
 // ADD THESE TWO LINES - This tells Express to parse JSON from requests
+app.use(cors({origin: "http://localhost:3000"}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -13,10 +15,10 @@ app.get("/", (req, res) => {
 });
 
 require("./app/routes/product.route.js")(app);
-require("./app/routes/category.route")(app);
+require("./app/routes/user.route")(app);
 
 // set port, listen for requests
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}.`);
 });
