@@ -3,8 +3,8 @@ const app = express();
 const cors = require("cors");
 
 // ADD THESE TWO LINES - This tells Express to parse JSON from requests
-app.use(cors({origin: "http://localhost:3000"}));
-app.use(express.json());
+// app.use(cors({origin: `http://localhost:${process.env.PORT || 5000}`}));
+// app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Then add your routes AFTER this

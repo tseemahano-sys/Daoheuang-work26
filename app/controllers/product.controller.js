@@ -1,6 +1,14 @@
 const product = require("../models/product.model.js");
 
 exports.findAll = (req, res) => {
+    product.getAll ((req, res) => {
+        if (err)
+            res.status(500).send({
+                message:err.message || "Error fetch products"
+            });
+            else res.send(data);
+    });
+
 };
 exports.create = (req, res) => {
     // Validate request

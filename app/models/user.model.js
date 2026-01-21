@@ -6,7 +6,7 @@ const User = function(user) {
 };
 
 User.create = (newUser, result) => {
-    sql.query("INSERT INTO users SET ?", newUser, (err, res) => {
+    sql.query("INSERT INTO users SET ?", newUser, (error, response) => {
         if (error) {
             console.error(error);
             result(error, null);
@@ -17,8 +17,8 @@ User.create = (newUser, result) => {
 };
 
 User.loginByEmailAndPassword = (email, password, result) => {
-    const qry = "select id,email, password from users where email=? and password=?";
-    sql.query(qry, [email, password], (err, response) => {
+    const qry = "SELECT id,email, password FROM users WHERE email=? AND password=?";
+    sql.query(qry, [email, password], (error, response) => {
         if (error) {
             result(error, null);
             return;
@@ -27,7 +27,7 @@ User.loginByEmailAndPassword = (email, password, result) => {
             result(null, response[0]);
             return;
         }
-        result({ kind: "not_found" }, null);
+        result({kind: "not_found"}, null);
     });
 };
 

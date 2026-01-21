@@ -1,7 +1,9 @@
-module.exports = app => {
-    const auth = require('./authen.route');
+const auth = require('./authen.route');
 
+module.exports = app => {
+    const products = require("../controllers/product.controller");
     app.get("/products",auth, products.findAll);
+    // app.get("/products", products.findAll);
     app.post("/products",auth, products.create);
     app.put("/products/:id",auth, products.update);
     app.delete("/products/:id",auth, products.delete);
